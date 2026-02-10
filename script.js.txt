@@ -1,0 +1,46 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// SIGN UP
+window.signup = function() {
+  const email = signupEmail.value;
+  const password = signupPassword.value;
+
+  createUserWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      sendEmailVerification(userCredential.user);
+      alert("Verification email sent! Please verify then login.");
+      window.location.href = "index.html";
+    })
+    .catch(error => signupError.innerText = error.message);
+};
+
+// LOGIN
+window.login = function() {
+  signInWithEmailAndPassword(auth, email.value, password.value)
+    .then(userCredential => {
+      if (!userCredential.user.emailVerified) {
+        error.innerText = "Please verify your email first";
+        return;
+      }
+      window.location.href = "dashboard.html";
+    })
+    .catch(error => error.innerText = error.message);
+};
+
+// LOGOUT
+window.logout = function() {
+  signOut(auth);
+  window.location.href = "index.html";
+};

@@ -1,0 +1,47 @@
+body {
+  background: linear-gradient(135deg, #FFD6A5, #FF9A8B);
+  font-family: Arial;
+  text-align: center;
+  color: #4A3F35;
+}
+
+.title {
+  margin-top: 50px;
+  font-size: 40px;
+  color: #6B4F3F;
+}
+
+.box {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px;
+  width: 300px;
+  margin: auto;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #E0CFC1;
+  border-radius: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #6BCF9D;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #58B88A;
+}
+
+#error, #signupError {
+  color: #FF7A59;
+}
